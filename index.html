@@ -1377,7 +1377,7 @@ body.lock{overflow:hidden}
 </head>
 <body>
 
-<a class="dealdock" data-littly-topbar="1" href="https://litt.ly/coupanghalin" target="_blank" rel="noopener noreferrer" aria-label="베베숲 물티슈 39%·버디시아 60%·네스프레소 64%! 오늘 쿠팡 역대급 특가 (새 탭)">
+<a class="dealdock" data-littly-topbar="1" href="https://litt.ly/coupanghalin" target="_blank" rel="noopener noreferrer" aria-label="네이쳐러브메레 71%·버드시아 60% 네스프레소 64%! 쿠팡 역대급 특가 확인하기 (새 탭)">
   <span class="dl-in">
     <b><span aria-hidden="true">🔥</span> 네이쳐러브메레 71%·버드시아 60%<br class="db-br"> 네스프레소 64%! 쿠팡 역대급 특가 <span class="db-cta">확인하기 <span aria-hidden="true">→</span></span></b>
   </span>
@@ -3034,7 +3034,7 @@ function addFavChips(){
     + '<span class="lbl">' + label + '</span><span class="n">' + n + '</span></button>';
   if (state.tier === 'clinic' || state.tier === 'mart' || state.tier === 'park'){
     const oc = openCount(state.tier);
-    if (!row.querySelector('[data-sub="opennow"]'))
+    if (oc > 0 && !row.querySelector('[data-sub="opennow"]'))
       row.insertAdjacentHTML('afterbegin', mk('opennow', '🟢 지금 문 연 곳', oc, state.sub === 'opennow'));
   }
 }
