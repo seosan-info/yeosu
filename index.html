@@ -2216,8 +2216,6 @@ function renderSubs(){
   el.subs.innerHTML = chipRow(null, list.filter(([id]) => id === 'all' || id === 'opennow' || subCount(state.tier, id) > 0).map(([id, label]) => [id, label, subCount(state.tier, id), state.sub === id]), 'sub');
 }
 
-const KID_NOTE = '<p class="nstop-guide" style="margin:0 0 10px">거리·시간은 여수시청 출발 OSRM 도로 경로에 기존 TMAP 실측 대비 보정계수 ×1.03을 적용한 값(2026-12-10)입니다. 실제 교통 상황에 따라 10분 안팎 차이가 있습니다.</p>';
-
 const N = {
   place: PLACES.length, kid: KIDS.length, park: PARKS.length, event: EVENTS.length
 };
@@ -2372,7 +2370,7 @@ function renderPlaces(){
     shownN += items.length;
     const isKidKey = (key === '1h' || key === '2h' || key === '3h');
     const fn = isKidKey ? kidCard : placeCard;
-    parts.push(grpHead(key, items) + (isKidKey ? KID_NOTE : '') + `<div class="grid">${items.map(fn).join('')}</div>`);
+    parts.push(grpHead(key, items) + `<div class="grid">${items.map(fn).join('')}</div>`);
   });
 
   const t = TIER_MAP[state.tier];
