@@ -1486,20 +1486,32 @@ footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2)
     </div>
     <div class="tabs" id="tabs" role="tablist" aria-label="큰 분류"></div>
     <div class="townrow" id="townrow" role="group" aria-label="동네 선택">
+      <!-- 동네 칩은 행정동 기준(여수시 20행정동 + 1읍 6면). 실제 건수는 data-town.js 가 탭별로 다시 계산해 채웁니다. -->
       <button type="button" data-town="all" aria-pressed="true">전체</button>
+      <button type="button" data-town="동문동" aria-pressed="false">동문동</button>
+      <button type="button" data-town="한려동" aria-pressed="false">한려동</button>
+      <button type="button" data-town="중앙동" aria-pressed="false">중앙동</button>
+      <button type="button" data-town="충무동" aria-pressed="false">충무동</button>
+      <button type="button" data-town="광림동" aria-pressed="false">광림동</button>
+      <button type="button" data-town="서강동" aria-pressed="false">서강동</button>
+      <button type="button" data-town="대교동" aria-pressed="false">대교동</button>
+      <button type="button" data-town="국동" aria-pressed="false">국동</button>
+      <button type="button" data-town="월호동" aria-pressed="false">월호동</button>
       <button type="button" data-town="여서동" aria-pressed="false">여서동</button>
-      <button type="button" data-town="학동" aria-pressed="false">학동</button>
       <button type="button" data-town="문수동" aria-pressed="false">문수동</button>
       <button type="button" data-town="미평동" aria-pressed="false">미평동</button>
+      <button type="button" data-town="둔덕동" aria-pressed="false">둔덕동</button>
+      <button type="button" data-town="만덕동" aria-pressed="false">만덕동</button>
       <button type="button" data-town="쌍봉동" aria-pressed="false">쌍봉동</button>
       <button type="button" data-town="시전동" aria-pressed="false">시전동</button>
       <button type="button" data-town="여천동" aria-pressed="false">여천동</button>
-      <button type="button" data-town="둔덕동" aria-pressed="false">둔덕동</button>
-      <button type="button" data-town="중앙동" aria-pressed="false">중앙동</button>
-      <button type="button" data-town="소라면" aria-pressed="false">소라면</button>
+      <button type="button" data-town="주삼동" aria-pressed="false">주삼동</button>
+      <button type="button" data-town="삼일동" aria-pressed="false">삼일동</button>
+      <button type="button" data-town="묘도동" aria-pressed="false">묘도동</button>
       <button type="button" data-town="돌산읍" aria-pressed="false">돌산읍</button>
-      <button type="button" data-town="화양면" aria-pressed="false">화양면</button>
+      <button type="button" data-town="소라면" aria-pressed="false">소라면</button>
       <button type="button" data-town="율촌면" aria-pressed="false">율촌면</button>
+      <button type="button" data-town="화양면" aria-pressed="false">화양면</button>
       <button type="button" data-town="남면" aria-pressed="false">남면</button>
       <button type="button" data-town="화정면" aria-pressed="false">화정면</button>
       <button type="button" data-town="삼산면" aria-pressed="false">삼산면</button>
@@ -5339,5 +5351,6 @@ main{padding-top:9px;padding-bottom:30px}
   }catch(e){}
 })();
 </script>
+<script src="data-town.js"></script>
 </body>
 </html>
