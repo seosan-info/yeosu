@@ -1788,7 +1788,8 @@ const TERM_INFO = {"name":"여수종합버스터미널(고속·시외)","addr":"
 const TERM_ROUTES = [{"id":"inter-seoul","dest":"서울(센트럴시티)","kind":"고속","fare":"터미널·코버스 확인","dur":"약 4시간","dirs":[{"d":"상행","p":"여수 → 센트럴시티","t":[]}],"times":[],"book":"kobus","srch":"여수 서울","note":"하루 여러 회 운행합니다. 출발 시각과 요금은 코버스 예매와 터미널 안내로 확인하세요."},{"id":"inter-gwangju","dest":"광주(유스퀘어)","kind":"시외","fare":"터미널·버스타고 확인","dur":"약 1시간 30분","dirs":[{"d":"상행","p":"여수 → 광주","t":[]}],"times":[],"book":"bustago","srch":"여수 광주","note":"배차가 잦은 편입니다. 시각은 버스타고와 터미널 창구에서 확인하세요."},{"id":"inter-suncheon","dest":"순천","kind":"시외","fare":"터미널·버스타고 확인","dur":"약 40분","dirs":[{"d":"상행","p":"여수 → 순천","t":[]}],"times":[],"book":"bustago","srch":"여수 순천","note":"순천역·순천터미널로 가는 가장 흔한 길입니다. 배차가 잦습니다."},{"id":"inter-busan","dest":"부산(사상)","kind":"시외","fare":"터미널·버스타고 확인","dur":"약 2시간 30분","dirs":[{"d":"하행","p":"여수 → 부산","t":[]}],"times":[],"book":"bustago","srch":"여수 부산","note":"하루 여러 회 운행합니다. 시각은 버스타고에서 확인하세요."},{"id":"train-yeosu","dest":"여수엑스포역 (KTX·ITX·무궁화)","kind":"기차","fare":"코레일 요금표","dur":"용산 3시간 안팎 · 광주송정 1시간 안팎","dirs":[{"d":"상행","p":"여수엑스포 → 용산·수서","t":[]},{"d":"하행","p":"여수엑스포 → 순천·광주송정","t":[]}],"times":[],"book":"korail","srch":"여수엑스포역","note":"전라선 KTX·ITX-새마을·무궁화가 섭니다. 시각은 코레일 시간표로 확인하세요."}];
 const TERM_BOOK = {
   kobus: 'https://www.kobus.co.kr/mrs/rotinf.do',
-  bustago: 'https://www.bustago.or.kr/newweb/kr/ticket/ticket.do'
+  bustago: 'https://www.bustago.or.kr/newweb/kr/ticket/ticket.do',
+  korail: 'https://www.korail.com/ticket/main'
 };
 const TERM_BANDS = [['am','오전 (~12시)'],['pm','오후 (12~18시)'],['ev','저녁 (18시~)']];
 const TERM_KINDS = [['고속','고속'],['시외','시외'],['공항','공항']];
