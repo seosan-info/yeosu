@@ -241,6 +241,10 @@ def _load_external(repo: Path) -> dict:
         v = rd(fname)
         if v is None:
             continue
+        if isinstance(v, dict) and key == "deals" and isinstance(v.get("brands"), list):
+            # 경량 구조(2026-12-14): data/deals.json 이 {"brands":[...]} 봉투 없이 저장됨
+            out["deals"] = v
+            continue
         if isinstance(v, dict):
             v = v.get(key) or v.get("items") or v.get("places") or []
         if isinstance(v, list):
@@ -254,8 +258,8 @@ def load_data(repo: Path) -> dict:
         data = _extract_object(src) if "const DATA" in src else None
     except Exception:
         data = None
+    ext = _load_external(repo)
     if not isinstance(data, dict) or not data.get("places"):
-        ext = _load_external(repo)
         if ext:
             if isinstance(data, dict):
                 for k, v in ext.items():
@@ -263,6 +267,13 @@ def load_data(repo: Path) -> dict:
                         data[k] = v
             else:
                 data = ext
+    elif ext:
+        # index.html 인라인 DATA 가 일부만 담긴 경량 구조(2026-12-14) — 비어 있는 항목만 외부 파일로 보충
+        for k, v in ext.items():
+            cur = data.get(k)
+            empty = (not cur) or (k == "deals" and isinstance(cur, dict) and not cur.get("brands"))
+            if empty and v:
+                data[k] = v
     # 병의원 데이터가 별도 파일로 분리된 사이트(iksan, jeongeup 등) 병합
     for m in re.finditer(r'<script src="([^"]*data-[^"]+\.js)"', src):
         f = repo / m.group(1)
